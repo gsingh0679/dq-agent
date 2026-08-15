@@ -1,0 +1,156 @@
+{
+  "week1_metrics": {
+    "per_issue_type": [
+      {
+        "issue_type": "duplicates",
+        "predicted_rows": 4,
+        "ground_truth_rows": 4,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "issue_type": "invalid_values",
+        "predicted_rows": 4,
+        "ground_truth_rows": 4,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "issue_type": "nulls",
+        "predicted_rows": 6,
+        "ground_truth_rows": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "issue_type": "outliers",
+        "predicted_rows": 3,
+        "ground_truth_rows": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "issue_type": "type_drift",
+        "predicted_rows": 5,
+        "ground_truth_rows": 5,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ],
+    "overall": {
+      "total_predicted_rows": 22,
+      "total_ground_truth_rows": 22,
+      "true_positives": 22,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "week2_metrics": {
+    "timestamp": "2026-08-15T17:22:26.597846",
+    "csv_file": "data/orders.csv",
+    "total_rows": 204,
+    "dq_issues": {
+      "nulls": {
+        "expected_rows": 6,
+        "detected_rows": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "type_drift": {
+        "expected_rows": 5,
+        "detected_rows": 5,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "outliers": {
+        "expected_rows": 3,
+        "detected_rows": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invalid_values": {
+        "expected_rows": 4,
+        "detected_rows": 111,
+        "true_positives": 4,
+        "false_positives": 107,
+        "false_negatives": 0,
+        "precision": 0.036036036036036036,
+        "recall": 1.0,
+        "f1": 0.06956521739130435
+      },
+      "duplicates": {
+        "expected_rows": 4,
+        "detected_rows": 4,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "overall": {
+      "total_expected_rows": 22,
+      "total_detected_rows": 129,
+      "true_positives": 22,
+      "false_positives": 107,
+      "false_negatives": 0,
+      "precision": 0.17054263565891473,
+      "recall": 1.0,
+      "f1": 0.2913907284768212
+    },
+    "metrics": {
+      "total_calls": 6,
+      "successful_calls": 6,
+      "failed_calls": 0,
+      "duration_seconds": 15.187272310256958
+    }
+  },
+  "comparison": {
+    "precision_delta": -0.8294573643410853,
+    "recall_delta": 0.0,
+    "f1_delta": -0.7086092715231789,
+    "duration_w1_seconds": 0,
+    "duration_w2_seconds": 15.187272310256958,
+    "duration_delta_seconds": 15.187272310256958,
+    "tool_calls_w1": 5,
+    "tool_calls_w2": 6,
+    "abstraction_overhead_ms": 2531.212051709493
+  },
+  "summary": "Week 2 F1: 0.291 vs Week 1: 1.000. MCP subprocess overhead: ~2531.2 ms per tool call."
+}
