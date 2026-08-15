@@ -3,21 +3,54 @@ import numpy as np
 from typing import List, Dict, Any, Optional
 
 
-def check_nulls(csv_path: str, column: str) -> Dict[str, Any]:
-    """Find rows with null/missing values in a specified column."""
+def check_nulls(csv_path: str, column: Optional[str] = None, columns: Optional[List[str]] = None) -> Dict[str, Any]:
+    """Find rows with null/missing values. Can check a single column or multiple columns.
+
+    Args:
+        csv_path: Path to the CSV file to analyze
+        column: Single column name to check for nulls (backward compatible)
+        columns: List of column names to check for nulls
+
+    Returns:
+        Dict with check results including affected row indices
+    """
     df = pd.read_csv(csv_path)
 
-    if column not in df.columns:
-        return {"error": f"Column '{column}' not found"}
+    # Handle single column vs multiple columns
+    if column is not None and columns is not None:
+        return {"error": "Specify either 'column' (single) or 'columns' (multiple), not both"}
 
-    null_rows = df[df[column].isna()].index.tolist()
+    if column is None and columns is None:
+        return {"error": "Must specify either 'column' or 'columns'"}
 
-    return {
-        "check": "nulls",
-        "column": column,
-        "count": len(null_rows),
-        "row_indices": null_rows
-    }
+    # Single column mode (backward compatible)
+    if column is not None:
+        if column not in df.columns:
+            return {"error": f"Column '{column}' not found"}
+        null_rows = df[df[column].isna()].index.tolist()
+        return {
+            "check": "nulls",
+            "column": column,
+            "count": len(null_rows),
+            "row_indices": null_rows
+        }
+
+    # Multiple columns mode
+    if columns is not None:
+        missing = set(columns) - set(df.columns)
+        if missing:
+            return {"error": f"Columns not found: {missing}"}
+
+        # Find rows with nulls in ANY of the specified columns
+        null_mask = df[columns].isna().any(axis=1)
+        null_rows = df[null_mask].index.tolist()
+
+        return {
+            "check": "nulls",
+            "columns": columns,
+            "count": len(null_rows),
+            "row_indices": null_rows
+        }
 
 
 def check_duplicates(csv_path: str, subset_columns: Optional[List[str]] = None) -> Dict[str, Any]:
@@ -174,7 +207,7 @@ def check_invalid_values(csv_path: str, column: str, allowed_values: List[str]) 
 TOOL_SCHEMAS = [
     {
         "name": "check_nulls",
-        "description": "Find rows with null/missing values in a specified column.",
+        "description": "Find rows with null/missing values. Can check a single column or multiple columns.",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -184,10 +217,15 @@ TOOL_SCHEMAS = [
                 },
                 "column": {
                     "type": "string",
-                    "description": "Column name to check for null values"
+                    "description": "Single column name to check for null values"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of column names to check for null values"
                 }
             },
-            "required": ["csv_path", "column"]
+            "required": ["csv_path"]
         }
     },
     {
